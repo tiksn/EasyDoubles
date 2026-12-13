@@ -55,6 +55,8 @@ Task("Test")
                     Configuration = configuration,
                     ArgumentCustomization = args => args
                         .Append("--coverlet")
+                        .Append("--coverlet-include")
+                        .Append("[EasyDoubles]*")
                         .Append("--coverlet-file-prefix")
                         .Append(project.GetFilenameWithoutExtension().ToString())
                         .Append("--coverlet-output-format")
