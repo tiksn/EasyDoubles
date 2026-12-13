@@ -52,14 +52,19 @@ Task("Test")
                 project.ToString(),
                 new DotNetTestSettings()
                 {
-                    Blame = true,
-                    Collectors = new string[] { "Code Coverage", "XPlat Code Coverage" },
                     Configuration = configuration,
-                    Loggers = new string[]
-                    {
-                        $"trx;LogFileName={project.GetFilenameWithoutExtension()}.trx",
-                        $"html;LogFileName={project.GetFilenameWithoutExtension()}.html",
-                    },
+                    ArgumentCustomization = args => args
+                        .Append("--coverlet")
+                        .Append("--coverlet-file-prefix")
+                        .Append(project.GetFilenameWithoutExtension().ToString())
+                        .Append("--coverlet-output-format")
+                        .Append("cobertura")
+                        .Append("--report-xunit-trx")
+                        .Append("--report-xunit-trx-filename")
+                        .Append(project.GetFilenameWithoutExtension().ToString() + ".trx")
+                        .Append("--report-xunit-html")
+                        .Append("--report-xunit-html-filename")
+                        .Append(project.GetFilenameWithoutExtension().ToString() + ".html"),
                     NoBuild = true,
                     NoRestore = true,
                     ResultsDirectory = artefactsDirectory,

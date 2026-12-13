@@ -64,7 +64,7 @@ public class EasyFileRepository<TIdentity, TMetadata> : IEasyFileRepository<TIde
         .ConfigureAwait(false);
 
     /// <inheritdoc />
-    public Task<IFile<TIdentity>> DownloadByIdAsync(
+    public async Task<IFile<TIdentity>> DownloadByIdAsync(
         TIdentity id,
         CancellationToken cancellationToken)
     {
@@ -74,9 +74,9 @@ public class EasyFileRepository<TIdentity, TMetadata> : IEasyFileRepository<TIde
         {
             _ = content.Content.Seek(0, SeekOrigin.Begin);
             var bytes = new byte[content.Content.Length];
-            _ = content.Content.Read(bytes);
+            _ = await content.Content.ReadAsync(bytes, cancellationToken).ConfigureAwait(false);
             var file = new File<TIdentity>(id, content.Path, bytes);
-            return Task.FromResult<IFile<TIdentity>>(file);
+            return file;
         }
 
         throw new InvalidOperationException("Failed to find the file.");
@@ -99,7 +99,7 @@ public class EasyFileRepository<TIdentity, TMetadata> : IEasyFileRepository<TIde
     }
 
     /// <inheritdoc />
-    public Task<IFile<TIdentity, TMetadata>> DownloadWithMetadataAsync(
+    public async Task<IFile<TIdentity, TMetadata>> DownloadWithMetadataAsync(
         TIdentity id,
         CancellationToken cancellationToken)
     {
@@ -109,9 +109,9 @@ public class EasyFileRepository<TIdentity, TMetadata> : IEasyFileRepository<TIde
         {
             _ = content.Content.Seek(0, SeekOrigin.Begin);
             var bytes = new byte[content.Content.Length];
-            _ = content.Content.Read(bytes);
+            _ = await content.Content.ReadAsync(bytes, cancellationToken).ConfigureAwait(false);
             var file = new File<TIdentity, TMetadata>(id, content.Path, content.Metadata, bytes);
-            return Task.FromResult<IFile<TIdentity, TMetadata>>(file);
+            return file;
         }
 
         throw new InvalidOperationException("Failed to find the file.");
