@@ -33,7 +33,6 @@
   </Folder>
   <Folder Name="/Solution Items/.github/workflows/">
     <File Path=".github/workflows/build.yml" />
-    <File Path=".github/workflows/codeql-analysis.yml" />
     <File Path=".github/workflows/release-drafter.yml" />
   </Folder>
   <Folder Name="/Source/">

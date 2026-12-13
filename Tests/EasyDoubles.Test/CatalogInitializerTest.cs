@@ -3,7 +3,6 @@ namespace EasyDoubles.Test;
 using EasyDoubles.Test.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
-using Xunit.Abstractions;
 
 public class CatalogInitializerTest
 {
@@ -17,13 +16,13 @@ public class CatalogInitializerTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
 
         // Act
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 }

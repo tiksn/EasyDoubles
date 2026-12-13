@@ -9,7 +9,6 @@ using EasyDoubles.Test.Services;
 using Microsoft.Extensions.DependencyInjection;
 using TIKSN.Data;
 using Xunit;
-using Xunit.Abstractions;
 
 public class EasyRepositoryTest
 {
@@ -23,7 +22,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -68,7 +67,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(CreateSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -76,7 +75,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -142,7 +141,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(CreateMultipleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -150,7 +149,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -195,7 +194,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(UpdateSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -203,7 +202,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -269,7 +268,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(UpdateMultipleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -277,7 +276,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -304,7 +303,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(DeleteSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -312,7 +311,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -342,7 +341,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(DeleteMultipleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -350,7 +349,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -379,7 +378,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(GetByIdSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -387,7 +386,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -419,7 +418,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(GetByIdSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -427,7 +426,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -454,7 +453,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(GetByIdSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -462,7 +461,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -489,7 +488,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(GetByIdSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -497,7 +496,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -524,7 +523,7 @@ public class EasyRepositoryTest
         await tester.ForEachAsync(GetByIdSingleEntitiesAsync);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
     }
 
     [Fact]
@@ -532,7 +531,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -584,7 +583,7 @@ public class EasyRepositoryTest
         var brandEntities = await tester.ForEachAsync<IReadOnlyList<CatalogBrand>, CatalogBrand, int>(ListBrandEntitiesAsync, x => x);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
         Assert.Equal(3, itemEntities.Count);
         Assert.Equal(3, typeEntities.Count);
         Assert.Equal(3, brandEntities.Count);
@@ -595,7 +594,7 @@ public class EasyRepositoryTest
     {
         // Arrange
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -647,7 +646,7 @@ public class EasyRepositoryTest
         var brandEntities = await tester.ForEachAsync<IReadOnlyList<CatalogBrand>, CatalogBrand, int>(ListBrandEntitiesAsync, x => x);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
         Assert.Equal(3, itemEntities.Count);
         Assert.Equal(3, typeEntities.Count);
         Assert.Equal(3, brandEntities.Count);
@@ -659,7 +658,7 @@ public class EasyRepositoryTest
         // Arrange
         var firstPage = new Page(1, 3);
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -711,7 +710,7 @@ public class EasyRepositoryTest
         var brandEntities = await tester.ForEachAsync<PageResult<CatalogBrand>, CatalogBrand, int>(PageBrandEntitiesAsync, x => x.Items);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
         Assert.Equal(3, itemEntities.Items.Count);
         Assert.Equal(10, itemEntities.TotalItems);
         Assert.Equal(4, itemEntities.TotalPages);
@@ -729,7 +728,7 @@ public class EasyRepositoryTest
         // Arrange
         var lastPage = new Page(4, 3);
         var tester = new MultiDatabaseTester(this.testOutputHelper);
-        await tester.InitializeAsync(default);
+        await tester.InitializeAsync(TestContext.Current.CancellationToken);
         await tester.ForEachAsync(provider =>
             provider.GetRequiredService<ICatalogInitializer>().InitializeAsync(default));
 
@@ -781,7 +780,7 @@ public class EasyRepositoryTest
         var brandEntities = await tester.ForEachAsync<PageResult<CatalogBrand>, CatalogBrand, int>(PageBrandEntitiesAsync, x => x.Items);
 
         // Assert
-        await tester.AssertAllAsync(default);
+        await tester.AssertAllAsync(TestContext.Current.CancellationToken);
         _ = Assert.Single(itemEntities.Items);
         Assert.Equal(10, itemEntities.TotalItems);
         Assert.Equal(4, itemEntities.TotalPages);

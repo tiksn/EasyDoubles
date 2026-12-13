@@ -17,7 +17,7 @@ public class EasyFileRepositoryTest
         random.NextBytes(content);
 
         // Act
-        await easyFileRepository.UploadAsync(1000, "company.png", content, "Metadata1", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content, "Metadata1", TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(easyFileBucket.BucketContent);
@@ -40,11 +40,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        await easyFileRepository.DeleteByIdAsync(1000, default);
+        await easyFileRepository.DeleteByIdAsync(1000, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(easyFileBucket.BucketContent);
@@ -63,11 +63,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        await easyFileRepository.DeleteAsync("company.png", default);
+        await easyFileRepository.DeleteAsync("company.png", TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(easyFileBucket.BucketContent);
@@ -85,11 +85,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var file = await easyFileRepository.DownloadByIdAsync(1000, default);
+        var file = await easyFileRepository.DownloadByIdAsync(1000, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(file);
@@ -109,11 +109,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var file = await easyFileRepository.DownloadAsync("company.png", default);
+        var file = await easyFileRepository.DownloadAsync("company.png", TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(file);
@@ -132,11 +132,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var file = await easyFileRepository.DownloadOnlyMetadataAsync(1000, default);
+        var file = await easyFileRepository.DownloadOnlyMetadataAsync(1000, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(file);
@@ -156,11 +156,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var file = await easyFileRepository.DownloadWithMetadataAsync(1000, default);
+        var file = await easyFileRepository.DownloadWithMetadataAsync(1000, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(file);
@@ -181,11 +181,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var exists = await easyFileRepository.ExistsByIdAsync(1000, default);
+        var exists = await easyFileRepository.ExistsByIdAsync(1000, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.True(exists);
@@ -202,11 +202,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var exists = await easyFileRepository.ExistsByIdAsync(1003, default);
+        var exists = await easyFileRepository.ExistsByIdAsync(1003, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.False(exists);
@@ -223,11 +223,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var exists = await easyFileRepository.ExistsAsync("company.png", default);
+        var exists = await easyFileRepository.ExistsAsync("company.png", TestContext.Current.CancellationToken);
 
         // Assert
         Assert.True(exists);
@@ -244,11 +244,11 @@ public class EasyFileRepositoryTest
         random.NextBytes(content1);
         var content2 = new byte[100];
         random.NextBytes(content2);
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync(1001, "logo.png", content2, "Metadata2", TestContext.Current.CancellationToken);
 
         // Act
-        var exists = await easyFileRepository.ExistsAsync("enterprise.png", default);
+        var exists = await easyFileRepository.ExistsAsync("enterprise.png", TestContext.Current.CancellationToken);
 
         // Assert
         Assert.False(exists);
@@ -268,8 +268,8 @@ public class EasyFileRepositoryTest
         random.NextBytes(content2);
 
         // Act
-        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", default);
-        await easyFileRepository.UploadAsync("logo.png", content2, default);
+        await easyFileRepository.UploadAsync(1000, "company.png", content1, "Metadata1", TestContext.Current.CancellationToken);
+        await easyFileRepository.UploadAsync("logo.png", content2, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(easyFileBucket.BucketContent);

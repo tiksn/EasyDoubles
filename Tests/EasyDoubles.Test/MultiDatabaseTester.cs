@@ -13,7 +13,6 @@ using Microsoft.Extensions.DependencyInjection;
 using TIKSN.Data;
 using TIKSN.DependencyInjection;
 using Xunit;
-using Xunit.Abstractions;
 
 public sealed class MultiDatabaseTester
 {
@@ -161,8 +160,10 @@ public sealed class MultiDatabaseTester
             var dbSetEntity = dbSetEntities.Single(x => x.ID.Equals(id));
 
             var properties = entityType.GetProperties().ToList();
-            properties = [.. properties.Where(x =>
-                !properties.Exists(y => string.Equals(y.Name, $"{x.Name}Id", StringComparison.Ordinal)))];
+            properties = [
+                .. properties.Where(x =>
+                !properties.Exists(y => string.Equals(y.Name, $"{x.Name}Id", StringComparison.Ordinal))),
+            ];
             foreach (var property in properties)
             {
                 var easyStoreEntityValue = property.GetValue(easyStoreEntity, index: null);
